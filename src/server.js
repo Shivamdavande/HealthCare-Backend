@@ -8,9 +8,15 @@ const initializeChatSocket = require('./sockets/chatSocket');
 const server = http.createServer(app);
 
 // Initialize Socket.io
+const allowedOrigins = [
+  'http://localhost:5173',
+  'https://preamganga.vercel.app',
+  process.env.CLIENT_URL
+].filter(Boolean);
+
 const io = new Server(server, {
   cors: {
-    origin: process.env.CLIENT_URL || 'http://localhost:5173',
+    origin: allowedOrigins,
     methods: ['GET', 'POST'],
     credentials: true
   }
